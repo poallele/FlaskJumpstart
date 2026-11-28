@@ -8,6 +8,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import os
+import urllib.request
+import json
 
 ph = PasswordHasher()
 app = Flask(__name__)
@@ -35,6 +37,19 @@ class Todo(db.Model):
 
 with app.app_context():
     db.create_all()
+    
+################################################################################
+def get_last_updated():
+    try:
+        url = "https://" + "://github.com"
+        req = urllib.request.Request(url, headers={"User-Agent": "FlaskApp"})
+        with urllib.request.urlopen(req, timeout=3) as res:
+            data = json.loads(res.read().decode())
+            raw_date = data[0]["commit"]["committer"]["date"]
+            dt = datetime.fromisoformat(raw_date.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+            return dt.strftime("%b %d, %Y %I:%M %p EST")
+    except Exception as e:
+        return f"Unavailable ({e})"
 
 ################################################################################
 @app.route('/login/', methods=['POST', 'GET'])
@@ -93,7 +108,7 @@ def add():
 
     else:
         eventsList = Todo.query.order_by(Todo.id).all()
-        return render_template('index.html', eventsList=eventsList)
+        return render_template('index.html', eventsList=eventsList, last_updated=get_last_updated())
 
 ################################################################################
 @app.route('/delete/<int:id>')
@@ -132,6 +147,31 @@ def modify(id):
             return f'There was an issue modifying your event: {e}'
     else:
         return render_template('modify.html', event=event)
+    
+################################################################################
+@app.route('/clone/<int:id>')
+def clone(id):
+    if not session.get('admin'):
+        return redirect('/login/')
+
+    event = Todo.query.get_or_404(id)
+
+    cloned_event = Todo(
+        eventname=event.eventname,
+        room=event.room,
+        date=event.date,
+        time=event.time,
+        comment=event.comment,
+        added_by=event.added_by
+    )
+
+    try:
+        db.session.add(cloned_event)
+        db.session.commit()
+        return redirect('/')
+    except Exception as e:
+        db.session.rollback()
+        return f'There was an issue cloning your event: {e}'
 
 ################################################################################
 @app.route('/metadata/<int:id>', methods=['GET', 'POST'])

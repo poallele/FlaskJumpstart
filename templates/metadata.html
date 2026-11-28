@@ -16,8 +16,8 @@
         </tr>
         
         <tr>
-            <td>{{ event.date_created.date() }}</td>
-            <td>{{ event.date_created.time() }}</td>
+            <td>{{ event.date_created.strftime('%b %d, %Y') }}</td>
+            <td>{{ event.date_created.strftime('%I:%M:%S %p') }}</td>
             <td>{{ event.added_by }}</td>
         </tr>
     </table>

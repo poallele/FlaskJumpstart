@@ -13,7 +13,7 @@ h1,legend,span {
     margin-top: 0;
     margin-bottom: 0;
 }
-h6 {
+h6,p {
     color: rgb(255, 255, 255);
     font-weight: normal;
 
@@ -56,7 +56,7 @@ td {
 
 .content {
     background-color: #000000;
-    padding: 20px;
+    padding: 24px;
     
     margin: 0 auto;
     width: 50%;
@@ -70,7 +70,7 @@ td {
 
 
 a {
-    color: rgb(0, 149, 200);
+    color: rgb(0, 98, 155);
     font-weight: normal;
 }
 

@@ -21,12 +21,12 @@
             <br>
             <table>
                 <tr>
-                    <th>Event</th>                                      <!--1. This is a comment.-->
-                    <th>Room</th>                                       <!--2-->
-                    <th>Date</th>                                       <!--3-->
-                    <th>Time</th>                                       <!--4-->
-                    <th>Comment</th>                                    <!--5-->
-                    <th>Actions</th>                                    <!--6-->
+                    <th>𝗘𝗩𝗘𝗡𝗧</th>                                      <!--1. This is a comment.-->
+                    <th>𝗥𝗢𝗢𝗠</th>                                       <!--2-->
+                    <th>𝗗𝗔𝗧𝗘</th>                                       <!--3-->
+                    <th>𝗧𝗜𝗠𝗘</th>                                       <!--4-->
+                    <th>𝗖𝗢𝗠𝗠𝗘𝗡𝗧</th>                                    <!--5-->
+                    <th>𝗔𝗖𝗧𝗜𝗢𝗡𝗦</th>                                    <!--6-->
                 </tr>
                 {% for i in eventsList %}
                     <tr>
@@ -60,6 +60,13 @@
                                     style="text-decoration: none; color: rgb(102, 102, 102)">
                                 
                                     MODIFY
+                                </a><br>
+
+                                <a
+                                    href="/clone/{{ i.id }}"
+                                    style="text-decoration: none; color: rgb(102, 102, 102)">
+                                
+                                    CLONE
                                 </a><br>
                             
                             {% endif %}
@@ -127,7 +134,7 @@
                 <input
                     type="text"
                     id="content"
-                    placeholder="ADMIN NAME (mandatory to prevent confusion)"
+                    placeholder="ADMIN NAME (mandatory; cannot be later modified)"
                     
                     name="added_by">
                 
@@ -185,7 +192,7 @@
                 
                 <li>
                     <span>
-                        ☆ VICE PRES || DEV || SYSMAINT ||
+                        ⯪ VICE PRES | DEV | SYSMAINT |
                         <a
                             href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs"
                             target="_blank"
@@ -207,7 +214,7 @@
                 
                 <li>
                     <span>
-                        ◇ SECRETARY
+                        ☆ SECRETARY
                     </span>
 
                     <a
@@ -222,7 +229,7 @@
                 
                 <li>
                     <span>
-                        ◇ TREASURER
+                        ☆ TREASURER
                     </span>
 
                     <a
@@ -307,7 +314,7 @@
                         target="_blank"
                         style="text-decoration: none;">
                         
-                        git-scm.com/install/
+                        git-scm.com/install
                     </a>
                 </li>
 
@@ -416,14 +423,31 @@
                     </span>
                     
                     <a
-                        href="https://render.com/docs/configure-environment-variables"
+                        href="https://render.com/docs/configure-environment-variables#reading-environment-variables-from-code"
                         target="_blank"
                         style="text-decoration: none;">
 
-                        render.com/docs/configure-environment-variables
+                        .../configure-environment-variables#reading-environment-variables-from-code
                     </a>
                 </li>
 
+
+                <li>
+                    <span>
+                        5. "Environment Variables and Secrets"
+                    </span>
+                    
+                    <a
+                        href="https://render.com/docs/configure-environment-variables#in-the-render-dashboard"
+                        target="_blank"
+                        style="text-decoration: none;">
+
+                        .../configure-environment-variables#in-the-render-dashboard
+                    </a>
+                </li>
+
+
+                <br>
                 <br>
 
                 <li>
@@ -433,8 +457,8 @@
                             target="_blank"
                             style="color: rgb(81, 35, 127)">
                             
-                            𝗖𝗟𝗢𝗡𝗘 𝗧𝗛𝗜𝗦 𝗔𝗣𝗣 𝗙𝗢𝗥 𝗬𝗢𝗨𝗥 𝗖𝗟𝗨𝗕
-                        </a>
+                            𝗙𝗢𝗥𝗞 𝗧𝗛𝗜𝗦 𝗥𝗘𝗣𝗢𝗦𝗜𝗧𝗢𝗥𝗬
+                        </a>(copy this app so your club can use it)
                     </span>
                 </li>
 
@@ -442,6 +466,7 @@
             </ul>
         </fieldset>
 
+        <p>Repo last updated: {{ last_updated }}</p>
     </div>
 </div>
 {% endblock %}  
