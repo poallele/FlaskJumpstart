@@ -10,14 +10,14 @@
 
     <table>
         <tr>
-            <th>Date Added (EST)</th>
-            <th>Time Added (EST)</th>
+            <th>Date Added</th>
+            <th>Time Added</th>
             <th>Added By</th>
         </tr>
         
         <tr>
-            <td>{{ event.date_created.strftime('%b %d, %Y') }}</td>
-            <td>{{ event.date_created.strftime('%I:%M:%S %p') }}</td>
+            <td>{{ event.date_created.strftime('%b %d, %Y') }} EST</td>
+            <td>{{ event.date_created.strftime('%I:%M %p') }} EST</td>
             <td>{{ event.added_by }}</td>
         </tr>
     </table>

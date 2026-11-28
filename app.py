@@ -52,6 +52,7 @@ def get_last_updated():
         return _cached_update["text"]
 
     try:
+        
         host = ".".join(["api", "github", "com"])
         path = "/".join(["", "repos", "poallele", "FlaskJumpstart", "commits"])
         url = urllib.parse.urlunparse(("https", host, path, "", "per_page=1", ""))
@@ -63,6 +64,7 @@ def get_last_updated():
             dt = datetime.fromisoformat(raw_date.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
             _cached_update["text"] = dt.strftime("%b %d, %Y %I:%M %p EST")
             _cached_update["expires"] = now + 600
+    
     except Exception as e:
         _cached_update["text"] = f"Unavailable ({e})"
         _cached_update["expires"] = now + 60
