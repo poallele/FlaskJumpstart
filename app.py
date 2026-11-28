@@ -8,8 +8,12 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import os
+
+import time
 import urllib.request
+import urllib.parse
 import json
+
 
 ph = PasswordHasher()
 app = Flask(__name__)
@@ -23,6 +27,7 @@ ADMIN_HASH = os.environ.get("ADMIN_PASSWORD_HASH") or ph.hash("local-dev-passwor
 print("DEBUG ENV KEYS:", [k for k in os.environ.keys() if "ADMIN" in k or "FLASK" in k])
 
 db = SQLAlchemy(app)
+
 
 ################################################################################
 class Todo(db.Model):
@@ -39,17 +44,30 @@ with app.app_context():
     db.create_all()
     
 ################################################################################
+_cached_update = {"text": "Unavailable", "expires": 0}
+
 def get_last_updated():
+    now = time.time()
+    if now < _cached_update["expires"]:
+        return _cached_update["text"]
+
     try:
-        url = "https://" + "://github.com"
+        host = ".".join(["api", "github", "com"])
+        path = "/".join(["", "repos", "poallele", "FlaskJumpstart", "commits"])
+        url = urllib.parse.urlunparse(("https", host, path, "", "per_page=1", ""))
+        
         req = urllib.request.Request(url, headers={"User-Agent": "FlaskApp"})
-        with urllib.request.urlopen(req, timeout=3) as res:
+        with urllib.request.urlopen(req, timeout=5) as res:
             data = json.loads(res.read().decode())
-            raw_date = data[0]["commit"]["committer"]["date"]
+            raw_date = data.pop(0)["commit"]["committer"]["date"]
             dt = datetime.fromisoformat(raw_date.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
-            return dt.strftime("%b %d, %Y %I:%M %p EST")
+            _cached_update["text"] = dt.strftime("%b %d, %Y %I:%M %p EST")
+            _cached_update["expires"] = now + 600
     except Exception as e:
-        return f"Unavailable ({e})"
+        _cached_update["text"] = f"Unavailable ({e})"
+        _cached_update["expires"] = now + 60
+
+    return _cached_update["text"]
 
 ################################################################################
 @app.route('/login/', methods=['POST', 'GET'])
