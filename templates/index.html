@@ -8,17 +8,36 @@
 
 <div class="background">
     <div class="content">
+        
         <img style="width: 66%" src="/static/img/MClogo-horizontal-purple-blue-RGB-no-background.png">
         <img style="width: 32%" src="/static/img/ieee-ar21.svg">
+
+        <br>
+        <br>
+
+        <h1 style="font-family: Avenir Next, Arial, sans-serif; text-decoration: none; color: rgb(81, 35, 127)">
+            IEEE MC STUDENT BRANCH UPCOMING EVENTS
+            <br>
+        </h1>
         
+
+        <h2 style="font-family: Avenir Next, Arial, sans-serif; text-decoration: none; color: rgb(81, 35, 127)">
+            
+            <a href="https://github.com/poallele/FlaskJumpstart/fork" style="font-family: Avenir Next, Arial, sans-serif; text-decoration: none; color: rgb(81, 35, 127)">JOIN THE DISCORD</a>
+            <img style="width: 1.5vh" src="/static/img/icons/Discord_Logo.svg">
+
+            <br>
+
+            <a href="https://github.com/poallele/FlaskJumpstart/fork" style="font-family: Avenir Next, Arial, sans-serif; text-decoration: none; color: rgb(81, 35, 127)">USE THIS TEMPLATE FOR YOUR CLUB</a>
+            <img style="width: 1.5vh" src="/static/img/icons/GitHub_Invertocat_White.svg">
+        
+        </h2>
         <br>
 
         {% if eventsList|length < 1%}
-            <br>
             <h6>There are no events. Create one below.</h6>
         
         {% else %}
-            <br>
             <table>
                 <tr>
                     <th>𝐄𝐕𝐄𝐍𝐓</th>                                      <!--1. This is a comment.-->
@@ -90,8 +109,6 @@
                 {% endfor %}
             </table>
         {% endif %}
-
-        <div style="height: 2px;"></div>
 
         {% if session.get('admin') %}
             <form action="/" method="POST">
@@ -177,83 +194,87 @@
                 
                 <li>
                     <span>
-                        ★ PRESIDENT
+                        𝐏𝐑𝐄𝐒𝐈𝐃𝐄𝐍𝐓
+                        <br>
                     </span>
 
-                    <a
-                        href="mailto:anilforo@montgomerycollege.edu"
-                        target="_blank"
-                        style="text-decoration: none; color: rgb(0, 98, 155)">
-
-                        anilforo@montgomerycollege.edu
-                        <img style="width: 2vh" src="/static/img/icons/Microsoft_Office_Outlook_(2018–2024).svg">
-                    </a>
-                </li>
-
-                <li>
                     <span>
-                        *  meeting organizer
-                        <br>
-                        *  primary contact with student life
-                        <br>
-                        <br>
+                        <a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs">anilforo@montgomerycollege.edu</a>
+                        <img style="width: 1.5vh" src="/static/img/icons/Microsoft_Outlook_Icon_(2025–present).svg">
                     </span>
                 </li>
-                
-                
-                <li>
-                    <span>
-                        ⯪ VICE PRES
-                        (<a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs" style="color: rgb(0, 98, 155)">resume</a>
-                        <img style="width: 2vh" src="/static/img/icons/Microsoft_Office_Word_(2019–2025).svg">)
-                    </span>
 
-                    <a
-                        href="mailto:pogene@montgomerycollege.edu"
-                        target="_blank"
-                        style="text-decoration: none; color: rgb(0, 98, 155)">
-
-                        pogene@montgomerycollege.edu
-                        <img style="width: 2vh" src="/static/img/icons/Microsoft_Office_Outlook_(2018–2024).svg">
-                    </a>
-                </li>
                 
 
                 <li>
                     <span>
-                        *  leadership duties conductor (in president's absence)
+                        meeting organizer
                         <br>
-                        *  site dev, sysmaint, creative director
+                        primary contact with student life
                         <br>
                         <br>
+                    </span>
+                </li>
+                
+                
+                <li>
+                    <span>
+                        𝐕𝐈𝐂𝐄 𝐏𝐑𝐄𝐒.
+                        <br>
+                    </span>
+
+                    <span>
+                        <a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs">pogene@montgomerycollege.edu</a>
+                        <img style="width: 1.5vh" src="/static/img/icons/Microsoft_Outlook_Icon_(2025–present).svg">
                     </span>
                 </li>
                 
 
                 <li>
                     <span>
-                        ☆ SECRETARY
+                        conductor of leadership duties in president's absence
+                        <br>
+                        website:
+                        <br>
+                        - developer
+                        <br>
+                        - system maintainence
+                        <br>
+                        - creative director
+                        <br>
+                        - UI designer
+                        <br>
+                        - etc.
+                        <br>
+                        <br>
                     </span>
 
-                    <a
-                        href="mailto:undefined@montgomerycollege.edu"
-                        target="_blank"
-                        style="text-decoration: none; color: rgb(0, 98, 155)">
+                    <span>
+                        <a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs">resume</a>
+                        <img style="width: 1.5vh" src="/static/img/icons/Microsoft_Office_Word_(2025–present).svg">
+                    </span>
+                </li>
+                
+                
+                <li>
+                    <span>
+                        𝐒𝐄𝐂𝐑𝐄𝐓𝐀𝐑𝐘
+                        <br>
+                    </span>
+
+                    <span>
+                        <a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs">undefined@montgomerycollege.edu</a>
+                        <img style="width: 1.5vh" src="/static/img/icons/Microsoft_Outlook_Icon_(2025–present).svg">
+                    </span>
+                </li>
+                
+
+                <li>
+                    <span>
                         
-                        undefined@montgomerycollege.edu
-                        <img style="width: 2vh" src="/static/img/icons/Microsoft_Office_Outlook_(2018–2024).svg">
-                    </a>
-                </li>
-                
-
-                <li>
-                    <span>
-                        *  club communications
-                        (<a href="https://discord.gg/rgUQaSZRbV" style="color: rgb(0, 98, 155)">Discord</a>
-                        <img style="width: 2vh" src="/static/img/icons/Discord_Logo.svg">)
-
+                        club comminucations and annoucnements
                         <br>
-                        *  primary contact with student life
+                        primary contact with student life
                         <br>
                         <br>
                     </span>
@@ -262,27 +283,22 @@
 
                 <li>
                     <span>
-                        ☆ TREASURER
+                        𝐓𝐑𝐄𝐀𝐒𝐔𝐑𝐄𝐑
+                        <br>
                     </span>
 
-                    <a
-                        href="mailto:undefined@montgomerycollege.edu"
-                        target="_blank"
-                        style="text-decoration: none; color: rgb(0, 98, 155)">
-
-                        undefined@montgomerycollege.edu
-                        <img style="width: 2vh" src="/static/img/icons/Microsoft_Office_Outlook_(2018–2024).svg">
-                    </a>
+                    <span>
+                        <a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs">undefined@montgomerycollege.edu</a>
+                        <img style="width: 1.5vh" src="/static/img/icons/Microsoft_Outlook_Icon_(2025–present).svg">
+                    </span>
                 </li>
 
 
                 <li>
                     <span>
-                        * club finances
+                        club finances
                         <br>
-                        * budget requests
-                        <br>
-                        <br>
+                        budget requests
                     </span>
                 </li>
 
@@ -294,200 +310,124 @@
         
         <fieldset class="tools-box">
             <legend>
-                <img style="width: 1.5vh" src="/static/img/icons/GitHub_Invertocat_White.svg">
-                <a
-                    href="https://github.com/poallele/FlaskJumpstart/fork"
-                    target="_blank"
-                    style="text-decoration: none">
-                            
-                    𝐃𝐔𝐏𝐋𝐈𝐂𝐀𝐓𝐄 𝐓𝐇𝐈𝐒 𝐀𝐏𝐏 𝐅𝐎𝐑 𝐘𝐎𝐔𝐑 𝐂𝐋𝐔𝐁
-                </a>
-                <img style="width: 1.5vh" src="/static/img/icons/GitHub_Invertocat_White.svg">
+                100% FREE TOOLS USED
             </legend>
             
             <ul class="tools-list">
                 
                 <li>
                     <span>
-                        SOFTWARE USED:
+                        𝐃𝐎𝐂𝐔𝐌𝐄𝐍𝐓𝐀𝐓𝐈𝐎𝐍/𝐆𝐔𝐈𝐃𝐄𝐒 𝐔𝐒𝐄𝐃:
+                    </span>
+                </li>
+                
+                <li>
+                    <span>
+                        <a href="https://youtube.com/watch?v=Z1RJmh_OqeA" target="_blank" style="text-decoration: none"><sup>[1]</sup></a>
+                        "Learn Flask for Python - Full Tutorial"
+                    </span>
+                </li>
+
+
+                <li>
+                    <span>
+                        <a href="https://medium.com/@rabeehco/how-to-install-and-setup-github-cli-on-windows-cdf16115dc04" target="_blank" style="text-decoration: none"><sup>[2]</sup></a>
+                        "How to Install And Setup GitHub CLI on Windows"
+                    </span>
+                </li>
+
+
+                <li>
+                    <span>
+                        <a href="https://textbooks.cs.ksu.edu/cc410/z-examples/01-hello-real-world/04-java/04-git-commit-push/index.html" target="_blank" style="text-decoration: none"><sup>[3]</sup></a>
+                        "Git Commit & Push"
                     </span>
                 </li>
 
                 
                 <li>
                     <span>
-                        * Visual Studio Code
+                        <a href="https://render.com/docs/configure-environment-variables#reading-environment-variables-from-code" target="_blank" style="text-decoration: none"><sup>[4]</sup></a>
+                        "Environment Variables and Secrets"
                     </span>
-                    
-                    <a
-                        href="https://visualstudio.com"
-                        target="_blank">
-                        
-                        code.visualstudio.com/download
-                    </a>
                 </li>
+
+
+                <li>
+                    <span>
+                        <a href="https://render.com/docs/configure-environment-variables#in-the-render-dashboard" target="_blank" style="text-decoration: none"><sup>[5]</sup></a>
+                        "Environment Variables and Secrets"
+                    </span>
+                </li>
+
                 
-
-                <li>
-                    <span>
-                        * Python
-                    </span>
-                    
-                    <a
-                        href="https://python.org"
-                        target="_blank">
-                        
-                        python.org/downloads
-                    </a>
-                </li>
-                
-
-                <li>
-                    <span>
-                        * Flask
-                    </span>
-                    
-                    <a
-                        href="https://palletsprojects.com"
-                        target="_blank">
-                        
-                        flask.palletsprojects.com/en/stable/installation
-                    </a>
-                </li>
-                
-
-                <li>
-                    <span>
-                        * Git
-                    </span>
-                    
-                    <a
-                        href="https://git-scm.com/install/"
-                        target="_blank">
-                        
-                        git-scm.com/install
-                    </a>
-                </li>
-
-
-                <li>
-                    <span>
-                        * GitHub
-                    </span>
-                    
-                    <a
-                        href="https://github.com"
-                        target="_blank">
-                        
-                        github.com/signup
-                    </a>
-                </li>
-                
-
-                <li>
-                    <span>
-                        * Render ('Hobby')
-                    </span>
-                    
-                    <a
-                        href="https://render.com/pricing"
-                        target="_blank">
-                        
-                        render.com/pricing
-                    </a>
-                </li>
-                
-
-                <li>
-                    <span>
-                        * Google AI (free + unlimited file uploads)
-                    </span>
-                    
-                    <a
-                        href="https://google.com/ai"
-                        target="_blank">
-                        
-                        google.com/ai
-                    </a>
-                </li>
-
                 <br>
                 <br>
 
-                <li>
-                    <span>
-                        DOCUMENTATION/GUIDES USED:
-                    </span>
-                </li>
-                
-                <li>
-                    <span>
-                        1. "Learn Flask for Python - Full Tutorial"
-                    </span>
-                    
-                    <a
-                        href="https://youtube.com/watch?v=Z1RJmh_OqeA"
-                        target="_blank">
-
-                        youtube.com/watch?v=Z1RJmh_OqeA
-                    </a>
-                </li>
-
 
                 <li>
                     <span>
-                        2. "How to Install And Setup GitHub CLI on Windows"
+                        𝐒𝐎𝐅𝐓𝐖𝐀𝐑𝐄 𝐔𝐒𝐄𝐃:
                     </span>
-                    
-                    <a
-                        href="https://medium.com/@rabeehco/how-to-install-and-setup-github-cli-on-windows-cdf16115dc04"
-                        target="_blank">
-
-                        .../how-to-install-and-setup-github-cli-on-windows-cdf16115dc04
-                    </a>
-                </li>
-
-
-                <li>
-                    <span>
-                        3. "Git Commit & Push"
-                    </span>
-                    
-                    <a
-                        href="https://textbooks.cs.ksu.edu/cc410/z-examples/01-hello-real-world/04-java/04-git-commit-push/index.html"
-                        target="_blank">
-
-                        .../01-hello-real-world/04-java/04-git-commit-push/index.html
-                    </a>
                 </li>
 
                 
                 <li>
                     <span>
-                        4. "Environment Variables and Secrets"
+                        <a href="https://code.visualstudio.com/download" target="_blank" style="text-decoration: none"><sup>[a]</sup></a>
+                        Visual Studio Code
                     </span>
-                    
-                    <a
-                        href="https://render.com/docs/configure-environment-variables#reading-environment-variables-from-code"
-                        target="_blank">
+                </li>
+                
 
-                        .../configure-environment-variables#reading-environment-variables-from-code
-                    </a>
+                <li>
+                    <span>
+                        <a href="https://www.python.org/downloads/" target="_blank" style="text-decoration: none"><sup>[b]</sup></a>
+                        Python
+                    </span>
+                </li>
+                
+
+                <li>
+                    <span>
+                        <a href="https://flask.palletsprojects.com/en/stable/installation/" target="_blank" style="text-decoration: none"><sup>[c]</sup></a>
+                        Flask
+                    </span>
+                </li>
+                
+
+                <li>
+                    <span>
+                        <a href="https://git-scm.com/install/" target="_blank" style="text-decoration: none"><sup>[d]</sup></a>
+                        Git
+                    </span>
                 </li>
 
 
                 <li>
                     <span>
-                        5. "Environment Variables and Secrets"
+                        <a href="https://github.com/signup" target="_blank" style="text-decoration: none"><sup>[e]</sup></a>
+                        GitHub
                     </span>
-                    
-                    <a
-                        href="https://render.com/docs/configure-environment-variables#in-the-render-dashboard"
-                        target="_blank">
-
-                        .../configure-environment-variables#in-the-render-dashboard
-                    </a>
                 </li>
+                
+
+                <li>
+                    <span>
+                        <a href="https://render.com/pricing" target="_blank" style="text-decoration: none"><sup>[f]</sup></a>
+                        Render
+                    </span>
+                </li>
+                
+
+                <li>
+                    <span>
+                        <a href="https://google.com/ai" target="_blank" style="text-decoration: none"><sup>[g]</sup></a>
+                        Google AI
+                    </span>
+                </li>
+
+
             </ul>
         </fieldset>
 
