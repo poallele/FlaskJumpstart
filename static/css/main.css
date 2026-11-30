@@ -38,7 +38,7 @@ table {
     width: 100%;
 }
 th {
-    padding: 1px;
+    padding: 1px 5px;
     color: rgb(0, 149, 200);
     background-color: rgb(81, 35, 127);
     border: 3px solid rgb(102, 102, 102);
