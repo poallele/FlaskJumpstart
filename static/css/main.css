@@ -23,6 +23,9 @@ h6,p {
 }
 
 
+legend {
+    font-size: 2vh;
+}
 
 
 
@@ -51,7 +54,7 @@ td {
 
 
 .background {
-    background: #000000 url(/static/img/IEEE_MB_black_RGB_72ppi_42x42.png);
+    background: #000000 url(/static/img/small/IEEE_MB_black_RGB_72ppi_42x42.png);
     padding: 42px;
     box-sizing: border-box;
 }
