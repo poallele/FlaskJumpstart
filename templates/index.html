@@ -1,7 +1,17 @@
 {% extends 'base.html' %}
 
 {% block head %}
+<style>
+    /* Or target specific elements only on this page */
+    .event-title {
+        font-family: 'Poppins-Bold', Arial;
+    }
 
+    /* Or target specific elements only on this page */
+    .event-title {
+        font-family: 'Poppins-Light', Arial;
+    }
+</style>
 {% endblock %}
 
 {% block body %}
@@ -15,17 +25,17 @@
         <br>
         <br>
         
-        <h2 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 1.5vh; color: rgb(81, 35, 127)">
+        <h2 style="font-family: 'Poppins-Bold'; ; color: rgb(81, 35, 127)">
             
             IEEE MC STUDENT BRANCH UPCOMING EVENTS
             <br>
 
-            <a href="https://github.com/poallele/FlaskJumpstart/fork" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-decoration: none; font-size: 1.5vh; color: rgb(81, 35, 127)">JOIN THE DISCORD</a>
+            <a href="https://github.com/poallele/FlaskJumpstart/fork" style="font-family: 'Poppins-Bold'; text-decoration: none; ; color: rgb(81, 35, 127)">JOIN THE DISCORD</a>
             <img style="width: 3vh" src="/static/img/icons/Discord_Logo.svg">
 
             <br>
 
-            <a href="https://github.com/poallele/FlaskJumpstart/fork" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-decoration: none; font-size: 1.5vh; color: rgb(81, 35, 127)">USE THIS TEMPLATE FOR YOUR CLUB</a>
+            <a href="https://github.com/poallele/FlaskJumpstart/fork" style="font-family: 'Poppins-Bold'; text-decoration: none; ; color: rgb(81, 35, 127)">USE THIS TEMPLATE FOR YOUR CLUB</a>
             <img style="width: 3vh" src="/static/img/icons/GitHub_Invertocat_White.svg">
         
         </h2>
@@ -39,12 +49,12 @@
         {% else %}
             <table>
                 <tr>
-                    <th style="font-size: 1.5vh">𝐄𝐕𝐄𝐍𝐓</th>            <!--1. This is a comment.-->
-                    <th style="font-size: 1.5vh">𝐑𝐎𝐎𝐌</th>            <!--2-->
-                    <th style="font-size: 1.5vh">𝐃𝐀𝐓𝐄</th>             <!--3-->
-                    <th style="font-size: 1.5vh">𝐓𝐈𝐌𝐄</th>             <!--4-->
-                    <th style="font-size: 1.5vh">𝐂𝐎𝐌𝐌𝐄𝐍𝐓</th>         <!--5-->
-                    <th style="font-size: 1.5vh">𝐀𝐂𝐓𝐈𝐎𝐍𝐒</th>          <!--6-->
+                    <th>EVENT</th>            <!--1. This is a comment.-->
+                    <th>ROOM</th>            <!--2-->
+                    <th>DATE</th>             <!--3-->
+                    <th>TIME</th>             <!--4-->
+                    <th>COMMENT</th>         <!--5-->
+                    <th>ACTIONS</th>          <!--6-->
                 </tr>
                 {% for i in eventsList %}
                     <tr>
@@ -187,34 +197,35 @@
         <div style="height: 80px;"></div>
         
         <fieldset class="tools-box">
-            <legend style="font-size: 1.5vh">
-                𝐀𝐃𝐌𝐈𝐍 𝐂𝐎𝐍𝐓𝐀𝐂𝐓
+            <legend>
+                OFFICERS
             </legend>
             <ul class="tools-list">
                 
                 <li>
-                    <span style="font-size: 3vh">
-                        𝐀𝐌𝐈𝐑 𝐍𝐈𝐋𝐅𝐎𝐑𝐎𝐔𝐒𝐇𝐀𝐍
+                    <span style="font-size: 3vh; font-family: 'Poppins-Light';">
+                        AMIR NILFOROUSHAN
                         <br>
                     </span>
 
                     <span>
-                        <a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs">anilforo@montgomerycollege.edu</a>
-                        <img style="width: 3vh" src="/static/img/icons/Microsoft_Outlook_Icon_(2025–present).svg">
+                        <a href="mailto:anilforo@montgomerycollege.edu" class="admin-contact-links">EMAIL</a>
+                        <img style="width: 3vh" src="/static/img/icons/mail.svg">
                     </span>
                 </li>
 
 
                 <li>
-                    <span style="font-size: 1.5vh">
-                        𝐏𝐑𝐄𝐒𝐈𝐃𝐄𝐍𝐓
+                    <span style=" font-family: 'Poppins-Light';">
+                        PRESIDENT
                     </span>
                 </li>
 
                 
 
                 <li>
-                    <span>
+                    <span
+                        font-size: 2px>
                         meeting organizer
                         <br>
                         primary contact with student life
@@ -228,21 +239,21 @@
 
                 
                 <li>
-                    <span style="font-size: 3vh;">
-                        𝐏𝐇𝐈𝐋𝐋𝐈𝐏 𝐎𝐆𝐄𝐍𝐄
+                    <span style="font-size: 3vh; font-family: 'Poppins-Light';">
+                        PHILLIP OGENE
                         <br>
                     </span>
 
                     <span>
-                        <a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs">pogene@montgomerycollege.edu</a>
-                        <img style="width: 3vh" src="/static/img/icons/Microsoft_Outlook_Icon_(2025–present).svg">
+                        <a href="mailto:pogene@montgomerycollege.edu" class="admin-contact-links">EMAIL</a>
+                        <img style="width: 3vh" src="/static/img/icons/mail.svg">
                     </span>
                 </li>
 
 
                 <li>
-                    <span style="font-size: 1.5vh">
-                        𝐕𝐈𝐂𝐄 𝐏𝐑𝐄𝐒.
+                    <span style=" font-family: 'Poppins-Light';">
+                        VICE PRES.
                     </span>
                 </li>
                 
@@ -265,8 +276,8 @@
                     </span>
 
                     <span>
-                        <a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs">resume</a>
-                        <img style="width: 3vh" src="/static/img/icons/Microsoft_Office_Word_(2025–present).svg">
+                        <a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs" class="admin-contact-links">RESUME</a>
+                        <img style="width: 3vh" src="/static/img/icons/official-document-svgrepo-com.svg">
                     </span>
                 </li>
                 
@@ -277,21 +288,22 @@
 
                 
                 <li>
-                    <span style="font-size: 3vh">
-                        𝐔𝐍𝐃𝐄𝐅𝐈𝐍𝐄𝐃
+                    <span style="font-size: 3vh; font-family: 'Poppins-Light';">
+                        UNDEFINED
                         <br>
                     </span>
 
                     <span>
-                        <a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs">undefined@montgomerycollege.edu</a>
-                        <img style="width: 3vh" src="/static/img/icons/Microsoft_Outlook_Icon_(2025–present).svg">
+                        <a href="mailto:undefined@montgomerycollege.edu" class="admin-contact-links">EMAIL</a>
+                        <img style="width: 3vh" src="/static/img/icons/mail.svg">
                     </span>
                 </li>
 
 
                 <li>
-                    <span style="font-size: 1.5vh">
-                        𝐒𝐄𝐂𝐑𝐄𝐓𝐀𝐑𝐘
+                    <span style=" font-family: 'Poppins-Light';">
+                        SECRETARY
+                        <br>
                     </span>
                 </li>
                 
@@ -309,21 +321,22 @@
 
 
                 <li>
-                    <span style="font-size: 3vh">
-                        𝐔𝐍𝐃𝐄𝐅𝐈𝐍𝐄𝐃
+                    <span style="font-size: 3vh; font-family: 'Poppins-Light';">
+                        UNDEFINED
                         <br>
                     </span>
 
                     <span>
-                        <a href="https://montgomerycollege0-my.sharepoint.com/:w:/g/personal/pogene_montgomerycollege_edu/IQAZYGiR9PVcTqU9Y07g4uAiAWu9tqlYa2l7mPwl3_PkLzs">undefined@montgomerycollege.edu</a>
-                        <img style="width: 3vh" src="/static/img/icons/Microsoft_Outlook_Icon_(2025–present).svg">
+                        <a href="mailto:undefined@montgomerycollege.edu" class="admin-contact-links">EMAIL</a>
+                        <img style="width: 3vh" src="/static/img/icons/mail.svg">
                     </span>
                 </li>
 
 
                 <li>
-                    <span style="font-size: 1.5vh">
-                        𝐓𝐑𝐄𝐀𝐒𝐔𝐑𝐄𝐑
+                    <span style=" font-family: 'Poppins-Light';">
+                        TREASURER
+                        <br>
                     </span>
                 </li>
 
@@ -342,16 +355,47 @@
 
         <br>
         
+<fieldset class="tools-box">
+            <legend>
+                OUR MISSION
+            </legend>
+            <ul class="tools-list">
+                
+                <li>
+                    <span style=" font-family: 'Poppins-Light';">
+                        The mission of the IEEE MC student branch is to provide a gateway for prospective engineers at Montgomery College to become part of an international engineering community as well as gain invaluable knowledge and experience. This gateway is provided through various activities whereby members can to work directly with technology, gain experience through working as a team to accomplish a common goal, meet professionals in the field, and speak with successful alumni. The aim of this organization is that through these activities our members will be able to become active participants in the engineering community.
+                        <br>
+                        <br>
+                        Activities:
+                        <br>
+                        Weekly engineering and technology workshops year-round
+                        <br>
+                        Participation in IEEE Seminars and conferences
+                        <br>
+                        Participation in robotics and other engineering competitions nationwide
+                        <br>
+                        <br>
+                        Faculty Advisor: Dr. Lan Xiang
+                        <br>
+                        Email: Lan.Xiang@montgomerycollege.edu
+                    </span>
+                </li>
+
+            </ul>
+        </fieldset>
+
+        <br>
+
         <fieldset class="tools-box">
-            <legend style="font-size: 1.5vh">
-                𝟏𝟎𝟎% 𝐅𝐑𝐄𝐄 𝐓𝐎𝐎𝐋𝐒 𝐔𝐒𝐄𝐃
+            <legend>
+                100% FREE TOOLS USED
             </legend>
             
             <ul class="tools-list">
                 
                 <li>
-                    <span>
-                        𝐃𝐎𝐂𝐔𝐌𝐄𝐍𝐓𝐀𝐓𝐈𝐎𝐍/𝐆𝐔𝐈𝐃𝐄𝐒 𝐔𝐒𝐄𝐃:
+                    <span style="font-family: 'Poppins-Light';">
+                        DOCUMENTATION/GUIDES USED:
                     </span>
                 </li>
                 
@@ -365,7 +409,7 @@
 
                 <li>
                     <span>
-                        <a href="https://medium.com/@rabeehco/how-to-install-and-setup-github-cli-on-windows-cdf16115dc04" target="_blank" style="text-decoration: none"><sup>[2]</sup></a>
+                        <a href="https://medium.com/@rabeehco/how-to-install-and-setup-github-cli-on-windows-cdf16115dc04" target="_blank" style=" text-decoration: none"><sup>[2]</sup></a>
                         "How to Install And Setup GitHub CLI on Windows"
                     </span>
                 </li>
@@ -373,7 +417,7 @@
 
                 <li>
                     <span>
-                        <a href="https://textbooks.cs.ksu.edu/cc410/z-examples/01-hello-real-world/04-java/04-git-commit-push/index.html" target="_blank" style="text-decoration: none"><sup>[3]</sup></a>
+                        <a href="https://textbooks.cs.ksu.edu/cc410/z-examples/01-hello-real-world/04-java/04-git-commit-push/index.html" target="_blank" style=" text-decoration: none"><sup>[3]</sup></a>
                         "Git Commit & Push"
                     </span>
                 </li>
@@ -381,7 +425,7 @@
                 
                 <li>
                     <span>
-                        <a href="https://render.com/docs/configure-environment-variables#reading-environment-variables-from-code" target="_blank" style="text-decoration: none"><sup>[4]</sup></a>
+                        <a href="https://render.com/docs/configure-environment-variables#reading-environment-variables-from-code" target="_blank" style=" text-decoration: none"><sup>[4]</sup></a>
                         "Environment Variables and Secrets"
                     </span>
                 </li>
@@ -389,7 +433,7 @@
 
                 <li>
                     <span>
-                        <a href="https://render.com/docs/configure-environment-variables#in-the-render-dashboard" target="_blank" style="text-decoration: none"><sup>[5]</sup></a>
+                        <a href="https://render.com/docs/configure-environment-variables#in-the-render-dashboard" target="_blank" style=" text-decoration: none"><sup>[5]</sup></a>
                         "Environment Variables and Secrets"
                     </span>
                 </li>
@@ -400,15 +444,15 @@
 
 
                 <li>
-                    <span>
-                        𝐒𝐎𝐅𝐓𝐖𝐀𝐑𝐄 𝐔𝐒𝐄𝐃:
+                    <span style=" font-family: 'Poppins-Light';">
+                        SOFTWARE USED:
                     </span>
                 </li>
 
                 
                 <li>
                     <span>
-                        <a href="https://code.visualstudio.com/download" target="_blank" style="text-decoration: none"><sup>[a]</sup></a>
+                        <a href="https://code.visualstudio.com/download" target="_blank" style=" text-decoration: none"><sup>[a]</sup></a>
                         Visual Studio Code
                     </span>
                 </li>
@@ -416,7 +460,7 @@
 
                 <li>
                     <span>
-                        <a href="https://www.python.org/downloads/" target="_blank" style="text-decoration: none"><sup>[b]</sup></a>
+                        <a href="https://www.python.org/downloads/" target="_blank" style=" text-decoration: none"><sup>[b]</sup></a>
                         Python
                     </span>
                 </li>
@@ -424,7 +468,7 @@
 
                 <li>
                     <span>
-                        <a href="https://flask.palletsprojects.com/en/stable/installation/" target="_blank" style="text-decoration: none"><sup>[c]</sup></a>
+                        <a href="https://flask.palletsprojects.com/en/stable/installation/" target="_blank" style=" text-decoration: none"><sup>[c]</sup></a>
                         Flask
                     </span>
                 </li>
@@ -432,7 +476,7 @@
 
                 <li>
                     <span>
-                        <a href="https://git-scm.com/install/" target="_blank" style="text-decoration: none"><sup>[d]</sup></a>
+                        <a href="https://git-scm.com/install/" target="_blank" style=" text-decoration: none"><sup>[d]</sup></a>
                         Git
                     </span>
                 </li>
@@ -440,7 +484,7 @@
 
                 <li>
                     <span>
-                        <a href="https://github.com/signup" target="_blank" style="text-decoration: none"><sup>[e]</sup></a>
+                        <a href="https://github.com/signup" target="_blank" style=" text-decoration: none"><sup>[e]</sup></a>
                         GitHub
                     </span>
                 </li>
@@ -448,7 +492,7 @@
 
                 <li>
                     <span>
-                        <a href="https://render.com/pricing" target="_blank" style="text-decoration: none"><sup>[f]</sup></a>
+                        <a href="https://render.com/pricing" target="_blank" style=" text-decoration: none"><sup>[f]</sup></a>
                         Render
                     </span>
                 </li>
@@ -456,7 +500,7 @@
 
                 <li>
                     <span>
-                        <a href="https://google.com/ai" target="_blank" style="text-decoration: none"><sup>[g]</sup></a>
+                        <a href="https://google.com/ai" target="_blank" style=" text-decoration: none"><sup>[g]</sup></a>
                         Google AI
                     </span>
                 </li>
