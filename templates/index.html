@@ -24,23 +24,32 @@
 
         <br>
         
-        <h2 style="font-family: 'Poppins-Bold'; font-size: 1vh; color: rgb(81, 35, 127)">
+        <h2 style="font-family: 'Poppins-Bold'; font-size: 1vh">
             
-            JOIN THE DISCORD⠀
+            <br>
+            
 
+            {% if session.get('admin') %}
+                <a
+                    href="/logout/" class=button style="font-family: 'Poppins-Bold'; text-decoration: none; margin-right: 5px">
+                    ADMINISTRATOR LOGOUT
+                </a>
+            {% else %}
+                <a
+                    href="/login/" class=button style="font-family: 'Poppins-Bold'; text-decoration: none; margin-right: 5px">
+                    ADMINISTRATOR LOGIN
+                </a>
+            {% endif %}
+
+            
             <a
-                href="https://discord.gg/rgUQaSZRbV" style="font-family: 'Poppins-Bold'; text-decoration: none; color: rgb(81, 35, 127)">
-                <img style="width: 2vh" src="/static/img/small/Discord_Logo.svg">
+                href="https://discord.gg/rgUQaSZRbV" class=button style="font-family: 'Poppins-Bold'; text-decoration: none; margin-right: 5px">
+                JOIN THE DISCORD
             </a>
 
-
-            <br>
-            USE THIS TEMPLATE FOR YOUR CLUB⠀
-
-
             <a
-                href="https://github.com/poallele/FlaskJumpstart/fork" style="font-family: 'Poppins-Bold'; text-decoration: none; color: rgb(81, 35, 127)">
-                <img style="width: 2vh" src="/static/img/small/GitHub_Invertocat_White.svg">
+                href="https://github.com/poallele/FlaskJumpstart/fork" class=button style="font-family: 'Poppins-Bold'; text-decoration: none">
+                USE THIS TEMPLATE FOR YOUR CLUB
             </a>
             <br>
 
@@ -177,24 +186,6 @@
                     value="Add All Fields"
                     style="color: black">
             
-            {% endif %}
-
-            {% if session.get('admin') %}
-                <a
-                    href="/logout/"
-                    style="text-decoration: none; color: rgb(102, 102, 102)">
-
-                    LOGOUT
-                </a>
-
-            {% else %}
-                <a
-                    href="/login/"
-                    style="text-decoration: none; color: rgb(102, 102, 102)">
-                    
-                    ADMINISTRATOR LOGIN
-                </a>
-
             {% endif %}
 
 
