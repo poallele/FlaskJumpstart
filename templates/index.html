@@ -49,17 +49,17 @@
         {% else %}
             <table>
                 <tr>
-                    <th>EVENT</th>            <!--1. This is a comment.-->
-                    <th>ROOM</th>            <!--2-->
-                    <th>DATE</th>             <!--3-->
-                    <th>TIME</th>             <!--4-->
-                    <th>COMMENT</th>         <!--5-->
-                    <th>ACTIONS</th>          <!--6-->
+                    <th style="font-size: 1vh">EVENT</th>            <!--1. This is a comment.-->
+                    <th style="font-size: 1vh">ROOM</th>            <!--2-->
+                    <th style="font-size: 1vh">DATE</th>             <!--3-->
+                    <th style="font-size: 1vh">TIME</th>             <!--4-->
+                    <th style="font-size: 1vh">COMMENT</th>         <!--5-->
+                    <th style="font-size: 1vh">ACTIONS</th>          <!--6-->
                 </tr>
                 {% for i in eventsList %}
                     <tr>
                         <td>{{ i.eventname }}</td>                      <!--1-->
-                        <td>{{ i.room }}</td>                           <!--2-->
+                        <td >{{ i.room }}</td>                           <!--2-->
                         <td>{{ i.date }}</td>                           <!--3-->
                         <td>{{ i.time }}</td>                           <!--4-->
                         <td>{{ i.comment }} </td>                       <!--5-->
@@ -511,7 +511,7 @@
 
         <br>
         <h6>
-            | developed and maintained by Phillip Ogene | last updated: {{ last_updated }}
+            | fully developed and maintained by Phillip Ogene | last updated: {{ last_updated }}
         </h6>
     </div>
 </div>
