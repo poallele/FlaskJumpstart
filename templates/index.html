@@ -4,12 +4,12 @@
 <style>
     /* Or target specific elements only on this page */
     .event-title {
-        font-family: 'Poppins-Bold', Arial;
+        font-family: 'AvenirNext-Bold', Arial;
     }
 
     /* Or target specific elements only on this page */
     .event-title {
-        font-family: 'Poppins-Light', Arial;
+        font-family: 'AvenirNext-Regular', Arial;
     }
 </style>
 {% endblock %}
@@ -24,31 +24,31 @@
 
         <br>
         
-        <h2 style="font-family: 'Poppins-Bold'; font-size: 0.75vh">
+        <h2 style="font-family: 'AvenirNext-Bold'; font-size: 0.75vh">
             
             <br>
             
 
             {% if session.get('admin') %}
                 <a
-                    href="/logout/" class=button style="font-family: 'Poppins-Bold'; text-decoration: none; margin-right: 2px">
-                    ADMINISTRATOR LOGOUT
+                    href="/logout/" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none; margin-right: 2px">
+                    LOGOUT
                 </a>
             {% else %}
                 <a
-                    href="/login/" class=button style="font-family: 'Poppins-Bold'; text-decoration: none; margin-right: 2px">
-                    ADMINISTRATOR LOGIN
+                    href="/login/" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none; margin-right: 2px">
+                    ADD AN EVENT
                 </a>
             {% endif %}
 
 
             <a
-                href="https://discord.gg/rgUQaSZRbV" class=button style="font-family: 'Poppins-Bold'; text-decoration: none; margin-right: 2px">
+                href="https://discord.gg/rgUQaSZRbV" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none; margin-right: 2px">
                 JOIN THE DISCORD
             </a>
 
             <a
-                href="https://github.com/poallele/FlaskJumpstart/fork" class=button style="font-family: 'Poppins-Bold'; text-decoration: none">
+                href="https://github.com/poallele/FlaskJumpstart/fork" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none">
                 USE THIS TEMPLATE FOR YOUR CLUB
             </a>
             <br>
@@ -80,39 +80,37 @@
                         <td>{{ i.comment }} </td>                       <!--5-->
                         
                         <td>                                            <!--6-->
-                            {% if session.get('admin') %}
-                                <a
-                                    href="/up/{{ i.id }}"
-                                    style="text-decoration: none; color: rgb(102, 102, 102)">
-                                    ▲
-                                </a><br>
+                            <a
+                                href="/up/{{ i.id }}"
+                                style="text-decoration: none; color: rgb(102, 102, 102)">
+                                ▲
+                            </a><br>
                             
                                 
 
-                                <a
-                                    href="/delete/{{ i.id }}"
-                                    style="text-decoration: none; color: rgb(102, 102, 102)">
+                            <a
+                                href="/delete/{{ i.id }}"
+                                style="text-decoration: none; color: rgb(102, 102, 102)">
                                 
-                                    DELETE
-                                </a><br>
+                                DELETE
+                            </a><br>
 
 
 
-                                <a
-                                    href="/modify/{{ i.id }}"
-                                    style="text-decoration: none; color: rgb(102, 102, 102)">
+                            <a
+                                href="/modify/{{ i.id }}"
+                                style="text-decoration: none; color: rgb(102, 102, 102)">
                                 
-                                    MODIFY
-                                </a><br>
+                                MODIFY
+                            </a><br>
 
-                                <a
-                                    href="/clone/{{ i.id }}"
-                                    style="text-decoration: none; color: rgb(102, 102, 102)">
+                            <a
+                                href="/clone/{{ i.id }}"
+                                style="text-decoration: none; color: rgb(102, 102, 102)">
                                 
-                                    CLONE
-                                </a><br>
+                                CLONE
+                            </a><br>
                             
-                            {% endif %}
                             <a
                                 href="/metadata/{{ i.id }}"
                                 style="text-decoration: none; color: rgb(102, 102, 102)">
@@ -120,13 +118,11 @@
                                 METADATA
                             </a><br>
                             
-                            {% if session.get('admin') %}
                             <a
                                 href="/down/{{ i.id }}"
                                 style="text-decoration: none; color: rgb(102, 102, 102)">
                                 ▼
                             </a>
-                            {% endif %}
                         </td>                                           <!--6-->
 
                     </tr>
@@ -383,7 +379,7 @@
                 
                 <li>
                     <span>
-                        DOCUMENTATION/GUIDES USED:
+                        DOCUMENTATION/GUIDES:
                     </span>
                 </li>
                 
@@ -433,7 +429,7 @@
 
                 <li>
                     <span>
-                        SOFTWARE USED:
+                        SOFTWARE:
                     </span>
                 </li>
 
@@ -490,6 +486,30 @@
                     <span>
                         <a href="https://google.com/ai" style=" text-decoration: none"><sup>[g]</sup></a>
                         Google AI
+                    </span>
+                </li>
+
+                <br>
+                <br>
+
+                <li>
+                    <span>
+                        FONTS:
+                    </span>
+                </li>
+
+                <li>
+                    <span>
+                        <a href="https://megalodon.jp/2026-1201-0823-42/https://github.com:443/openwhyd/openwhyd/raw/refs/heads/main/public/fonts/AvenirNext-Regular.ttf" style=" text-decoration: none"><sup>[h]</sup></a>
+                        AvenirNext-Regular
+                    </span>
+                </li>
+                
+
+                <li>
+                    <span>
+                        <a href="https://megalodon.jp/2026-1201-0822-20/https://github.com:443/openwhyd/openwhyd/raw/refs/heads/main/public/fonts/AvenirNext-Bold.ttf" style=" text-decoration: none"><sup>[i]</sup></a>
+                        AvenirNext-Bold
                     </span>
                 </li>
 

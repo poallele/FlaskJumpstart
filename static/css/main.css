@@ -1,12 +1,12 @@
 * {
-  font-family: 'Poppins-Light', Arial;
+  font-family: 'AvenirNext-Regular', Arial;
 }
 
 body, html {
     margin: 0;
-    font-family: 'Poppins-Light', Arial;
+    font-family: 'AvenirNext-Regular', Arial;
     font-size: 1.5vh;
-    background-color:   rgb(0, 0, 0);
+    background-color: rgb(0, 0, 0);
 }
 
 h1,h2,legend,span {
@@ -38,7 +38,7 @@ th {
     background-color: rgb(81, 35, 127);
     border: 3px solid rgb(102, 102, 102);
 
-    font-family: 'Poppins-Bold';
+    font-family: 'AvenirNext-Bold';
 
     text-align: center;
 }
@@ -51,7 +51,7 @@ td {
 
 
 .background {
-    background: #000000 url(/static/img/small/IEEE_MB_black_RGB_72ppi_42x42.png);
+    background: rgb(40, 40, 40) url(/static/img/small/IEEE_MB_black_RGB_72ppi_42x42.png);
     padding: 42px;
     box-sizing: border-box;
 }
