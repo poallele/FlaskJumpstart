@@ -27,6 +27,14 @@
         <h2 style="font-family: 'AvenirNext-Bold'; font-size: 0.75vh">
             
             <br>
+            <a
+                class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none; margin-right: 2px; color: white">
+                FRONTEND/BACKEND LAST UPDATED: {{ last_updated }}
+            </a>
+
+            <div
+                style="height:8px">
+            </div>
 
             {% if session.get('admin') %}
                 <a
@@ -40,7 +48,6 @@
                 </a>
             {% endif %}
 
-
             <a
                 href="https://discord.gg/rgUQaSZRbV" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none; margin-right: 2px">
                 JOIN THE DISCORD
@@ -49,11 +56,6 @@
             <a
                 href="https://github.com/poallele/FlaskJumpstart/fork" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none; margin-right: 2px">
                 USE THIS TEMPLATE FOR YOUR CLUB
-            </a>
-
-            <a
-                class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none; margin-right: 2px; color: white">
-                FRONTEND/BACKEND LAST UPDATED: {{ last_updated }}
             </a>
             <br>
 
