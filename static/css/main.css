@@ -88,11 +88,19 @@ a.button {
   border: 1px solid #fff;
   font-family: monospace;
   padding: 10px 15px;
+  color: rgb(255, 255, 255);
 }
 
-.tools-box legend {
+.tools-box summary {
   text-align: center;
   padding: 0 8px;
+  cursor: pointer;
+  user-select: none; /* Prevents accidental text highlighting when clicking */
+}
+
+/* Optional: Adds spacing between the title and the list when expanded */
+.tools-box[open] summary {
+  margin-bottom: 10px;
 }
 
 .tools-list {
