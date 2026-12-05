@@ -76,7 +76,7 @@ a {
 }
 a.button {
     padding: 1px 5px;
-    border: 3px solid rgb(0, 0, 0);
+    border: 3px solid rgb(255, 255, 255);
     border-radius: 0px;
     background-color: rgb(81, 35, 127);
     text-decoration: none;
@@ -85,7 +85,7 @@ a.button {
 
 
 .tools-box {
-  border: 3px solid #fff;
+  border: 2px solid #fff;
   font-family: monospace;
   padding: 10px 15px;
   color: rgb(255, 255, 255);
