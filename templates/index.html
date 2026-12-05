@@ -57,26 +57,23 @@
                 </a>
             {% else %}
                 <a
-                    href="/login/" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none; margin-right: 2px">
+                    href="/login/" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none">
                     ADD AN EVENT
                 </a>
             {% endif %}
 
             <a
-                href="https://discord.gg/rgUQaSZRbV" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none; margin-right: 2px">
+                href="https://discord.gg/rgUQaSZRbV" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none">
                 JOIN THE DISCORD
             </a>
 
             <a
-                href="https://github.com/poallele/FlaskJumpstart/fork" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none; margin-right: 2px">
+                href="https://github.com/poallele/FlaskJumpstart/fork" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none">
                 USE THIS TEMPLATE FOR YOUR CLUB
             </a>
             <br>
 
         </h2>
-        <div
-            style="height:5px">
-        </div>
 
         {% if eventsList|length < 1%}
             <h6>There are no events. Create one below.</h6>
