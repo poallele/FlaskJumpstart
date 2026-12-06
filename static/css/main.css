@@ -27,7 +27,7 @@ h6,p {
 table {
     color: rgb(0, 0, 0);
     background-color: rgb(0, 0, 0);
-    border: 3px solid rgb(255, 255, 255);
+    border: 3px solid rgb(102, 102, 102);
     border-collapse: collapse;
     
     width: 100%;
@@ -36,7 +36,7 @@ th {
     padding: 1px 5px;
     color: rgb(0, 149, 200);
     background-color: rgb(81, 35, 127);
-    border: 3px solid rgb(255, 255, 255);
+    border: 3px solid rgb(102, 102, 102);
 
     font-family: 'AvenirNext-Bold';
 
@@ -45,7 +45,7 @@ th {
 td {
     padding: 5px;
     color: rgb(255, 255, 255);
-    border: 3px solid rgb(255, 255, 255);
+    border: 3px solid rgb(102, 102, 102);
     text-align: center;
 }
 
@@ -84,7 +84,7 @@ a.button {
 
 
 .tools-box {
-  border: 2px solid #fff;
+  border: 2px solid rgb(102, 102, 102);
   font-family: monospace;
   padding: 10px 15px;
   color: rgb(255, 255, 255);
