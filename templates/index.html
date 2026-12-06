@@ -53,7 +53,7 @@
             {% else %}
                 <a
                     href="/login/" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none">
-                    ADD AN EVENT
+                    LOGIN
                 </a>
             {% endif %}
 
@@ -107,7 +107,7 @@
                                 href="/delete/{{ i.id }}"
                                 style="text-decoration: none; color: rgb(255, 255, 255)">
                                 
-                                DELETE
+                                delete
                             </a><br>
 
 
@@ -116,21 +116,21 @@
                                 href="/modify/{{ i.id }}"
                                 style="text-decoration: none; color: rgb(255, 255, 255)">
                                 
-                                MODIFY
+                                modify
                             </a><br>
 
                             <a
                                 href="/clone/{{ i.id }}"
                                 style="text-decoration: none; color: rgb(255, 255, 255)">
                                 
-                                CLONE
+                                clone
                             </a><br>
                             
                             <a
                                 href="/metadata/{{ i.id }}"
                                 style="text-decoration: none; color: rgb(255, 255, 255)">
 
-                                METADATA
+                                metadata
                             </a><br>
                             
                             <a
@@ -145,59 +145,56 @@
             </table>
         {% endif %}
 
-        {% if session.get('admin') %}
-            <form action="/" method="POST">
+        <form action="/" method="POST">
                 
-                <input
-                    type="text"
-                    id="content"
-                    placeholder="name"
+            <input
+                type="text"
+                id="content"
+                placeholder="name"
                     
-                    name="eventname">
+                name="eventname">
                 
-                <input
-                    type="text"
-                    id="content"
-                    placeholder="room"
+            <input
+                type="text"
+                id="content"
+                placeholder="room"
                     
-                    name="room">
+                name="room">
                 
-                <input
-                    type="text"
-                    id="content"
-                    placeholder="date"
+            <input
+                type="text"
+                id="content"
+                placeholder="date"
                     
-                    name="date">
+                name="date">
                 
-                <input
-                    type="text"
-                    id="content"
-                    placeholder="time"
+            <input
+                type="text"
+                id="content"
+                placeholder="time"
                     
-                    name="time">
+                name="time">
                 
-                <input
-                    type="text"
-                    id="content"
-                    placeholder="comment"
+            <input
+                type="text"
+                id="content"
+                placeholder="comment"
                     
-                    name="comment">
+                name="comment">
                 
-                <input
-                    type="text"
-                    id="content"
-                    placeholder="ADMIN NAME (mandatory; cannot be later modified)"
+            <input
+                type="text"
+                id="content"
+                placeholder="ADMIN NAME (mandatory; cannot be later modified)"
                     
-                    name="added_by">
+                name="added_by">
                 
 
-                <br>
-                <input
-                    type="submit"
-                    value="Add All Fields"
-                    style="color: black">
-            
-            {% endif %}
+            <br>
+            <input
+                type="submit"
+                value="Add All Fields"
+                ztyle="color: black">
 
 
         </form>
