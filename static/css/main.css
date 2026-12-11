@@ -85,6 +85,33 @@ a.button {
 
 
 
+audio,
+audio::-webkit-media-controls-enclosure {
+    border-radius: 0;
+    background-color: rgb(81, 35, 127);
+    box-shadow: none;
+    text-shadow: none;
+    color: rgb(20, 8, 31);
+    
+}
+
+audio::-webkit-media-controls-current-time-display,
+audio::-webkit-media-controls-time-remaining-display {
+    border-radius: 0;
+    background-color: rgb(81, 35, 127);
+    box-shadow: none;
+    text-shadow: none;
+    color: rgb(20, 8, 31);
+}
+
+audio::-webkit-media-controls-play-button,
+audio::-webkit-media-controls-mute-button,
+audio::-webkit-media-controls-overflow-button {
+  filter: brightness(0) saturate(100%) invert(6%) sepia(82%) saturate(2961%) hue-rotate(276deg) brightness(77%) contrast(119%);
+}
+
+
+
 .tools-box {
   border: 2px solid rgb(102, 102, 102);
   font-family: monospace;
