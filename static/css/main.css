@@ -29,25 +29,37 @@ table {
     background-color: rgb(0, 0, 0);
     border: 3px solid rgb(102, 102, 102);
     border-collapse: collapse;
-    
     width: 100%;
+    table-layout: fixed; /* Forces columns to stay inside the container */
 }
+
 th {
-    padding: 1px 5px;
+    padding: 4px 5px;
     color: rgb(0, 149, 200);
     background-color: rgb(81, 35, 127);
     border: 3px solid rgb(102, 102, 102);
-
     font-family: 'AvenirNext-Bold';
-
     text-align: center;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
+
 td {
     padding: 5px;
     color: rgb(255, 255, 255);
     border: 3px solid rgb(102, 102, 102);
     text-align: center;
+    overflow-wrap: break-word; /* Wraps long addresses and comments */
+    word-break: break-word;    /* Breaks long unbroken strings/URLs */
 }
+
+/* Balanced column widths for your 6 columns */
+th:nth-child(1) { width: 18%; } /* EVENT */
+th:nth-child(2) { width: 22%; } /* ROOM */
+th:nth-child(3) { width: 12%; } /* DATE */
+th:nth-child(4) { width: 12%; } /* TIME */
+th:nth-child(5) { width: 20%; } /* COMMENT */
+th:nth-child(6) { width: 16%; } /* ACTIONS */
 
 
 .background {

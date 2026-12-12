@@ -1,10 +1,13 @@
-from flask import Flask, render_template, request, redirect, session
+# Update your imports at the top of app.py
+from flask import Flask, render_template, request, redirect, session, Response
+from datetime import datetime, timedelta
+import re
+
 from flask_sqlalchemy import SQLAlchemy
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 
-from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import os
@@ -42,6 +45,106 @@ class Todo(db.Model):
 
 with app.app_context():
     db.create_all()
+    
+################################################################################
+def parse_event_datetimes(date_str, time_str):
+    """Parses flexible date and time strings into start and end datetime objects."""
+    tz = ZoneInfo("America/New_York")
+    now = datetime.now(tz)
+    
+    # 1. Parse Date (handles YYYY-MM-DD, MM/DD/YYYY, MM/DD, Month DD, etc.)
+    event_date = now.date()
+    date_str = (date_str or "").strip()
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m-%d-%Y", "%m/%d/%y", "%b %d, %Y", "%B %d, %Y", "%b %d", "%B %d", "%m/%d"):
+        try:
+            parsed = datetime.strptime(date_str, fmt)
+            if "%Y" not in fmt and "%y" not in fmt:
+                parsed = parsed.replace(year=now.year)
+            event_date = parsed.date()
+            break
+        except ValueError:
+            continue
+
+    # 2. Parse Time (handles single times like "5:00 PM" or ranges like "5:00 PM - 6:30 PM")
+    time_str = (time_str or "").strip()
+    parts = re.split(r'\s*[-–to]+\s*', time_str, maxsplit=1)
+    
+    def parse_single_time(t_str):
+        t_str = t_str.strip().upper().replace(".", "")
+        for fmt in ("%I:%M %p", "%I:%M%p", "%I %p", "%I%p", "%H:%M"):
+            try:
+                return datetime.strptime(t_str, fmt).time()
+            except ValueError:
+                continue
+        return None
+
+    start_time = parse_single_time(parts[0]) if parts else None
+    end_time = parse_single_time(parts[1]) if len(parts) > 1 else None
+
+    if start_time:
+        start_dt = datetime.combine(event_date, start_time, tzinfo=tz)
+        end_dt = datetime.combine(event_date, end_time, tzinfo=tz) if end_time else start_dt + timedelta(hours=1)
+        if end_dt <= start_dt:
+            end_dt += timedelta(days=1)
+        return start_dt, end_dt, False
+    else:
+        # Fallback to an all-day event if time isn't recognizable
+        start_dt = datetime.combine(event_date, datetime.min.time(), tzinfo=tz)
+        return start_dt, start_dt + timedelta(days=1), True
+
+def escape_ics(text):
+    """Escapes special characters required by the RFC 5545 iCalendar spec."""
+    if not text:
+        return ""
+    return str(text).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+@app.route('/calendar/<int:id>.ics')
+def download_ics(id):
+    event = Todo.query.get_or_404(id)
+    start_dt, end_dt, is_all_day = parse_event_datetimes(event.date, event.time)
+    
+    # Convert timestamps to UTC for universal calendar compatibility
+    now_utc = datetime.now(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ")
+    
+    if is_all_day:
+        dtstart_line = f"DTSTART;VALUE=DATE:{start_dt.strftime('%Y%m%d')}"
+        dtend_line = f"DTEND;VALUE=DATE:{end_dt.strftime('%Y%m%d')}"
+    else:
+        start_utc = start_dt.astimezone(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ")
+        end_utc = end_dt.astimezone(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ")
+        dtstart_line = f"DTSTART:{start_utc}"
+        dtend_line = f"DTEND:{end_utc}"
+
+    ics_lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//IEEE MC Student Branch//Events Calendar//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        f"UID:event-{event.id}@ieeemc.org",
+        f"DTSTAMP:{now_utc}",
+        dtstart_line,
+        dtend_line,
+        f"SUMMARY:{escape_ics(event.eventname + ' (IEEE MC)' or 'IEEE MC Event')}",
+        f"LOCATION:{escape_ics(event.room)}",
+        f"DESCRIPTION:{escape_ics(event.comment)}",
+        "END:VEVENT",
+        "END:VCALENDAR"
+    ]
+    
+    # iCalendar spec requires CRLF (\r\n) line endings
+    ics_content = "\r\n".join(ics_lines) + "\r\n"
+    
+    # Create a clean filename
+    safe_name = re.sub(r'[^a-zA-Z0-9_-]', '_', event.eventname or 'event').strip('_')
+    filename = f"{safe_name or 'event'}_{event.id}.ics"
+
+    return Response(
+        ics_content,
+        mimetype="text/calendar",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'}
+    )
     
 ################################################################################
 _cached_update = {"text": "Unavailable", "expires": 0}
@@ -111,7 +214,7 @@ def add():
 
         new_event = Todo(
             eventname=request.form.get('eventname', ''),
-            room=request.form.get('room', ''),
+            room=request.form.get('room', '') + ", 51 Mannakee Street, Rockville, MD 20850",
             date=request.form.get('date', ''),
             time=request.form.get('time', ''),
             comment=request.form.get('comment', ''),
