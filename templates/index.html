@@ -57,6 +57,13 @@
                 </a>
             {% endif %}
 
+            {% if eventsList|length > 0 %}
+                <a
+                    href="/calendar/all.ics" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none">
+                    ADD ALL TO CALENDAR
+                </a>
+            {% endif %}
+
             <a
                 href="https://discord.gg/rgUQaSZRbV" class=button style="font-family: 'AvenirNext-Bold'; text-decoration: none">
                 JOIN THE DISCORD

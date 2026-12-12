@@ -47,6 +47,55 @@ with app.app_context():
     db.create_all()
     
 ################################################################################
+@app.route('/calendar/all.ics')
+def download_all_ics():
+    events = Todo.query.order_by(Todo.id).all()
+    now_utc = datetime.now(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ")
+
+    ics_lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//IEEE MC Student Branch//Events Calendar//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH"
+    ]
+
+    for event in events:
+        start_dt, end_dt, is_all_day = parse_event_datetimes(event.date, event.time)
+
+        if is_all_day:
+            dtstart_line = f"DTSTART;VALUE=DATE:{start_dt.strftime('%Y%m%d')}"
+            dtend_line = f"DTEND;VALUE=DATE:{end_dt.strftime('%Y%m%d')}"
+        else:
+            start_utc = start_dt.astimezone(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ")
+            end_utc = end_dt.astimezone(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ")
+            dtstart_line = f"DTSTART:{start_utc}"
+            dtend_line = f"DTEND:{end_utc}"
+
+        summary_text = f"{event.eventname} (IEEE MC)" if event.eventname else "IEEE MC Event"
+
+        ics_lines.extend([
+            "BEGIN:VEVENT",
+            f"UID:event-{event.id}@ieeemc.org",
+            f"DTSTAMP:{now_utc}",
+            dtstart_line,
+            dtend_line,
+            f"SUMMARY:{escape_ics(summary_text)}",
+            f"LOCATION:{escape_ics(event.room)}",
+            f"DESCRIPTION:{escape_ics(event.comment)}",
+            "END:VEVENT"
+        ])
+
+    ics_lines.append("END:VCALENDAR")
+    ics_content = "\r\n".join(ics_lines) + "\r\n"
+
+    return Response(
+        ics_content,
+        mimetype="text/calendar",
+        headers={"Content-Disposition": 'attachment; filename="IEEE_MC_All_Events.ics"'}
+    )
+    
+################################################################################
 def parse_event_datetimes(date_str, time_str):
     """Parses flexible date and time strings into start and end datetime objects."""
     tz = ZoneInfo("America/New_York")
