@@ -147,53 +147,34 @@ def escape_ics(text):
         return ""
     return str(text).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
-@app.route('/calendar/<int:id>.ics')
-def download_ics(id):
+@app.route('/google-calendar/<int:id>')
+def add_to_google_calendar(id):
     event = Todo.query.get_or_404(id)
     start_dt, end_dt, is_all_day = parse_event_datetimes(event.date, event.time)
-    
-    # Convert timestamps to UTC for universal calendar compatibility
-    now_utc = datetime.now(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ")
-    
+
     if is_all_day:
-        dtstart_line = f"DTSTART;VALUE=DATE:{start_dt.strftime('%Y%m%d')}"
-        dtend_line = f"DTEND;VALUE=DATE:{end_dt.strftime('%Y%m%d')}"
+        dates_str = f"{start_dt.strftime('%Y%m%d')}/{end_dt.strftime('%Y%m%d')}"
     else:
         start_utc = start_dt.astimezone(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ")
         end_utc = end_dt.astimezone(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ")
-        dtstart_line = f"DTSTART:{start_utc}"
-        dtend_line = f"DTEND:{end_utc}"
+        dates_str = f"{start_utc}/{end_utc}"
 
-    ics_lines = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//IEEE MC Student Branch//Events Calendar//EN",
-        "CALSCALE:GREGORIAN",
-        "METHOD:PUBLISH",
-        "BEGIN:VEVENT",
-        f"UID:event-{event.id}@ieeemc.org",
-        f"DTSTAMP:{now_utc}",
-        dtstart_line,
-        dtend_line,
-        f"SUMMARY:{escape_ics(event.eventname + ' (IEEE MC)' or 'IEEE MC Event')}",
-        f"LOCATION:{escape_ics(event.room)}",
-        f"DESCRIPTION:{escape_ics(event.comment)}",
-        "END:VEVENT",
-        "END:VCALENDAR"
-    ]
-    
-    # iCalendar spec requires CRLF (\r\n) line endings
-    ics_content = "\r\n".join(ics_lines) + "\r\n"
-    
-    # Create a clean filename
-    safe_name = re.sub(r'[^a-zA-Z0-9_-]', '_', event.eventname or 'event').strip('_')
-    filename = f"{safe_name or 'event'}_{event.id}.ics"
+    summary_text = f"{event.eventname} (IEEE MC)" if event.eventname else "IEEE MC Event"
 
-    return Response(
-        ics_content,
-        mimetype="text/calendar",
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'}
-    )
+    params = {
+        "action": "TEMPLATE",
+        "text": summary_text,
+        "dates": dates_str,
+        "details": event.comment or "",
+        "location": event.room or "",
+    }
+
+    query_str = urllib.parse.urlencode(params)
+    host = ".".join(["calendar", "google", "com"])
+    path = "/".join(["", "calendar", "render"])
+    gcal_url = urllib.parse.urlunparse(("https", host, path, "", query_str, ""))
+    return redirect(gcal_url)
+
     
 ################################################################################
 _cached_update = {"text": "Unavailable", "expires": 0}
